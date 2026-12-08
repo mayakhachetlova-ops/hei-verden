@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hei verden</title>
+
+  <style>
+    /* Hele siden: fjern standardmarg og sentrer innholdet */
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+      background: linear-gradient(135deg, #1e3a8a, #0ea5e9);
+      color: #ffffff;
+    }
+
+    /* Kortet som holder teksten */
+    .kort {
+      text-align: center;
+      padding: 3rem 4rem;
+      background: rgba(255, 255, 255, 0.12);
+      border-radius: 20px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+    }
+
+    h1 {
+      margin: 0 0 0.5rem;
+      font-size: 3.5rem;
+    }
+
+    p {
+      margin: 0;
+      font-size: 1.2rem;
+      opacity: 0.85;
+    }
+
+    /* Knappen */
+    button {
+      margin-top: 2rem;
+      padding: 0.8rem 2rem;
+      font-size: 1.1rem;
+      font-weight: bold;
+      color: #1e3a8a;
+      background: #ffffff;
+      border: none;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: transform 0.15s, background 0.15s;
+    }
+
+    /* Når musen er over knappen */
+    button:hover {
+      background: #fde047;
+      transform: scale(1.05);
+    }
+
+    /* Når knappen trykkes ned */
+    button:active {
+      transform: scale(0.95);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="kort">
+    <h1>Hei verden! 👋</h1>
+    <p id="melding">Min første nettside med HTML og CSS.</p>
+    <button id="knapp">Klikk meg</button>
+  </div>
+
+  <script>
+    // Teller hvor mange ganger knappen er klikket
+    let antall = 0;
+
+    const knapp = document.getElementById("knapp");
+    const melding = document.getElementById("melding");
+
+    knapp.addEventListener("click", function () {
+      antall = antall + 1;
+      melding.textContent = "Du har klikket " + antall + " gang" + (antall === 1 ? "" : "er") + "! 🎉";
+    });
+  </script>
+
+</body>
+</html>
